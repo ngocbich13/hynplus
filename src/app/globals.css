@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F4F8FF;
+  --bg-gradient-end: #EAF3FF;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.88);
+  --primary: #8EC5FF;
+  --primary-strong: #5AA9F5;
+  --primary-hover: #4298EC;
+  --primary-soft: rgba(142, 197, 255, 0.18);
+  --accent: #FFC9DE;
+  --accent-strong: #E26295;
+  --accent-soft: rgba(255, 201, 222, 0.35);
+  --text: #1F2A44;
+  --text-muted: #6B7A99;
+  --border: rgba(142, 197, 255, 0.35);
+  --shadow: 0 8px 30px rgba(90, 169, 245, 0.12);
+  --shadow-hover: 0 14px 36px rgba(90, 169, 245, 0.2);
+
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+}
+
+@theme {
+  --color-navy: #5AA9F5;
+  --color-navy-dark: #4298EC;
+  --color-navy-light: #8EC5FF;
+  --color-primary: #5AA9F5;
+  --color-primary-hover: #4298EC;
+  --color-accent: #E26295;
+  --color-accent-hover: #D14D82;
+  --color-page: #F4F8FF;
+  --color-banner: rgba(142, 197, 255, 0.18);
+}
+
+body {
+  background: linear-gradient(145deg, var(--bg) 0%, var(--bg-gradient-end) 100%);
+  color: var(--text);
+  font-family: var(--font-be-vietnam-pro), system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+/* Glassmorphism surfaces */
+.glass-card {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.glass-header {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.hover-lift {
+  transition: transform 200ms ease, box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary);
+}
+
+.btn-primary {
+  background: var(--primary-strong);
+  color: #ffffff;
+  border-radius: var(--radius-control);
+  transition: transform 200ms ease, box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(90, 169, 245, 0.25);
+}
+
+.btn-soft {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  transition: all 200ms ease;
+}
+
+.btn-soft:hover {
+  background: rgba(142, 197, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.input-control {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  transition: border-color 200ms ease, box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.input-control:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--primary-strong);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.pill {
+  border-radius: var(--radius-pill);
+}
